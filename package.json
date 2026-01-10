@@ -1,14 +1,14 @@
 {
-  "name": "lenwy-rebuild",
+  "name": "bloods-rebuild",
   "version": "1.0.0",
-  "description": "Lenwy Bot WhatsApp dan Telegram (MultiBot)",
+  "description": "Bloods Bot WhatsApp dan Telegram (MultiBot)",
   "type": "module",
-  "main": "LenwySet.js",
+  "main": "BloodsSet.js",
   "scripts": {
-    "start": "node LenwySet.js",
-    "dev": "nodemon --config nodemon.json LenwySet.js"
+    "start": "node BloodsSet.js",
+    "dev": "nodemon --config nodemon.json BloodsSet.js"
   },
-  "author": "Lenwy",
+  "author": "Bloods",
   "license": "MIT",
   "dependencies": {
     "@whiskeysockets/baileys": "^7.0.0-rc.9",

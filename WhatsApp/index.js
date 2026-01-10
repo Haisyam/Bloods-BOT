@@ -1,8 +1,8 @@
-/* Made By Lenwy
-  Base : Lenwy
+/* Made By Bloods
+  Base : Bloods
   WhatsApp : wa.me/6283829814737
   Telegram : t.me/ilenwy
-  Youtube : @Lenwy
+  Youtube : @Bloods
 
   Channel : https://whatsapp.com/channel/0029VaGdzBSGZNCmoTgN2K0u
 
@@ -48,13 +48,13 @@ async function question(prompt) {
 
 async function connectToWhatsApp() {
   const { state, saveCreds } = await useMultiFileAuthState(
-    path.resolve(__dirname, "../LenwySesi")
+    path.resolve(__dirname, "../BloodsSesi")
   )
 
   const { version, isLatest } = await fetchLatestBaileysVersion()
-  console.log(`Lenwy Using WA v${version.join(".")}, isLatest: ${isLatest}`)
+  console.log(`Bloods Using WA v${version.join(".")}, isLatest: ${isLatest}`)
 
-  const lenwy = makeWASocket({
+  const bloods = makeWASocket({
     logger: pino({ level: "silent" }),
     printQRInTerminal: !usePairingCode,
     auth: state,
@@ -72,19 +72,19 @@ async function connectToWhatsApp() {
   })
 
   // Handle Pairing
-  if (usePairingCode && !lenwy.authState.creds.registered) {
+  if (usePairingCode && !bloods.authState.creds.registered) {
     try {
       const phoneNumber = await question("☘️ Masukan Nomor Yang Diawali Dengan 62 :\n")
-      const code = await lenwy.requestPairingCode(phoneNumber.trim())
+      const code = await bloods.requestPairingCode(phoneNumber.trim())
       console.log(`🎁 Pairing Code : ${code}`)
     } catch (err) {
       console.error("Failed to get pairing code:", err)
     }
   }
 
-  lenwy.ev.on("creds.update", saveCreds)
+  bloods.ev.on("creds.update", saveCreds)
 
-  lenwy.ev.on("connection.update", (update) => {
+  bloods.ev.on("connection.update", (update) => {
     const { connection } = update
     if (connection === "close") {
       console.log(chalk.red("❌  Koneksi Terputus, Mencoba Menyambung Ulang"))
@@ -98,12 +98,12 @@ async function connectToWhatsApp() {
   })
 
 // Console Log
-lenwy.ev.on("messages.upsert", async (m) => {
+bloods.ev.on("messages.upsert", async (m) => {
   const msg = m.messages[0]
   if (!msg.message) return
 
   const sender = msg.key.remoteJid
-  const pushname = msg.pushName || "Lenwy"
+  const pushname = msg.pushName || "Bloods"
 
   // Deteksi Tipe Pesan
   const messageType = getContentType(msg.message)
@@ -147,7 +147,7 @@ lenwy.ev.on("messages.upsert", async (m) => {
   const logTag = mediaType ? `[${mediaType}]` : ""
 
   console.log(
-    chalk.yellow.bold("Credit : Lenwy"),
+    chalk.yellow.bold("Credit : Bloods"),
     chalk.green.bold("[ WhatsApp]"),
     chalk[randomColor](pushname),
     chalk[randomColor](" : "),
@@ -156,10 +156,10 @@ lenwy.ev.on("messages.upsert", async (m) => {
   )
 
   // Import Handler
-  const { default: handler } = await import("./lenwy.js")
-  handler(lenwy, m, { body, mediaType, sender, pushname })
+  const { default: handler } = await import("./bloods.js")
+  handler(bloods, m, { body, mediaType, sender, pushname })
 })
 }
 
-// Default export agar bisa dipanggil dari LenwySet.js
+// Default export agar bisa dipanggil dari BloodsSet.js
 export default connectToWhatsApp

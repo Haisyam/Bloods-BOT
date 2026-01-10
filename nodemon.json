@@ -1,5 +1,5 @@
 {
   "watch": ["."],
   "ext": "js,json",
-  "ignore": ["LenwySesi/**", "WhatsApp/database/**"]
+  "ignore": ["BloodsSesi/**", "WhatsApp/database/**"]
 }

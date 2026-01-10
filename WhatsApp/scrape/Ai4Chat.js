@@ -1,10 +1,10 @@
 /*  
 
-  Made By Lenwy
-  Base : Lenwy
+  Made By Bloods
+  Base : Bloods
   WhatsApp : wa.me/6283829814737
   Telegram : t.me/ilenwy
-  Youtube : @Lenwy
+  Youtube : @Bloods
 
   Channel : https://whatsapp.com/channel/0029VaGdzBSGZNCmoTgN2K0u
 
